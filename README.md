@@ -14,7 +14,7 @@ A Python analysis of 26 years of water-quality monitoring data from the Fraser R
 
 ## Files
 - `fraser_water_quality.ipynb`: the original analysis, coded with Claude's help. I chose the question and wrote the findings.
-- `fraser_water_quality.py`: my own rewrite as a reusable script, checked with AI and matching the notebook's results. Run it with `python fraser_water_quality.py`.
+- `fraser_water_quality_simple.py`: my own rewrite of the notebook as a plain Python script, written by me with AI as a tutor and checked to match the notebook's results. Run it with `python fraser_water_quality_simple.py`.
 
 ## Tools
 Python, pandas, matplotlib, Google Colab.
