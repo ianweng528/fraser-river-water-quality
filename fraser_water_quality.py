@@ -5,9 +5,7 @@ This project analyzes 26 years of water-quality monitoring data from the Fraser 
 
 **Data:** Environment and Climate Change Canada and the BC Ministry of Environment, *Fraser River Long-term Water Quality Monitoring Data*, station BC08MF0001 (Open Government Licence - Canada).
 
-**To run:** open in Google Colab and choose Runtime → Run all. The data downloads automatically (about 57 MB).
-
-Run this script in Python or Google Colab.
+**To run:** `python fraser_water_quality.py`, or in Google Colab upload the file and run `!python fraser_water_quality.py`. The data downloads automatically (about 57 MB) and the six figures are saved as PNG files.
 """
 
 from pathlib import Path

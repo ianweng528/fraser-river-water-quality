@@ -12,6 +12,10 @@ A Python analysis of 26 years of water-quality monitoring data from the Fraser R
 ![Turbidity by month](fig2_turbidity.png)
 ![Warmest summer reading each year](fig6_summer_max_temperature.png)
 
+## Files
+- `fraser_water_quality.ipynb`: the original analysis, coded with Claude's help. I chose the question and wrote the findings.
+- `fraser_water_quality.py`: my own rewrite as a reusable script, checked with AI and matching the notebook's results. Run it with `python fraser_water_quality.py`.
+
 ## Tools
 Python, pandas, matplotlib, Google Colab.
 
