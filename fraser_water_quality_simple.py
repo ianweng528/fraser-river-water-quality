@@ -75,3 +75,26 @@ def monthly_boxplot(variable, label, filename):
 monthly_boxplot("TURBIDITY", "Turbidity (NTU)", "fig2_turbidity.png")
 monthly_boxplot("SPECIFIC CONDUCTANCE", "Specific conductance (µS/cm)", "fig3_conductance.png")
 monthly_boxplot("PHOSPHORUS TOTAL", "Total phosphorus (mg/L)", "fig4_phosphorus.png")
+
+"""## 4. Does phosphorus travel with sediment?
+A pivot table turns the data into one row per sampling date with one column per variable, so turbidity and phosphorus from the same water sample can be compared. Both axes use a log scale because values span two orders of magnitude.
+"""
+
+selected = hope[hope["VARIABLE"].isin(["TURBIDITY", "PHOSPHORUS TOTAL"])]
+wide = selected.pivot_table(index="date", columns="VARIABLE", values="VALUE_VALEUR")
+pair = wide[["TURBIDITY", "PHOSPHORUS TOTAL"]].dropna()
+
+r = pair["TURBIDITY"].corr(pair["PHOSPHORUS TOTAL"], method="spearman")
+print("Samples with both measurements:", len(pair))
+print("Spearman correlation:", round(r, 2))
+
+plt.figure(figsize=(6, 5))
+plt.scatter(pair["TURBIDITY"], pair["PHOSPHORUS TOTAL"], s=10)
+plt.xscale("log")
+plt.yscale("log")
+plt.title("Fraser River at Hope: total phosphorus vs turbidity")
+plt.xlabel("Turbidity (NTU)")
+plt.ylabel("Total phosphorus (mg/L)")
+plt.savefig("fig5_phosphorus_vs_turbidity.png", dpi=200, bbox_inches="tight")
+plt.show()
+plt.close()
