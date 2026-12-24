@@ -98,3 +98,55 @@ plt.ylabel("Total phosphorus (mg/L)")
 plt.savefig("fig5_phosphorus_vs_turbidity.png", dpi=200, bbox_inches="tight")
 plt.show()
 plt.close()
+
+"""## 5. How warm do summers get?
+Sockeye salmon migrate up the Fraser past Hope in July and August. This keeps only July-August samples, finds the warmest reading each year, and compares how often samples reached 18 °C in 2000-2012 and 2013-2026.
+"""
+
+summer = temp[temp["month"].isin([7, 8])].copy()
+summer["warm"] = summer["VALUE_VALEUR"] >= 18
+
+for name, period in [("2000-2012", summer[summer["year"] <= 2012]),
+                     ("2013-2026", summer[summer["year"] >= 2013])]:
+    print(name + ":", period["warm"].sum(), "of", len(period), "summer samples were 18 °C or warmer (",
+          round(period["warm"].mean() * 100), "% )")
+
+by_year = summer.groupby("year")["VALUE_VALEUR"].max()
+
+plt.figure(figsize=(10, 4))
+plt.bar(by_year.index, by_year.values)
+plt.axhline(18, color="red", linestyle="--", label="18 °C: stress for migrating salmon")
+plt.title("Fraser River at Hope: warmest July-August reading each year")
+plt.xlabel("Year")
+plt.ylabel("Water temperature (°C)")
+plt.ylim(10, 23)
+plt.legend()
+plt.savefig("fig6_summer_max_temperature.png", dpi=200, bbox_inches="tight")
+plt.show()
+plt.close()
+
+"""## 6. Data checks
+How many temperature samples were taken each year (all year and July-August only), and how many values in this analysis were flagged "<" (below the lab's detection limit).
+"""
+
+counts = pd.DataFrame({
+    "all samples": temp.groupby("year").size(),
+    "Jul-Aug samples": summer.groupby("year").size(),
+}).fillna(0).astype(int)
+print(counts.to_string())
+
+print()
+for v in ["TURBIDITY", "SPECIFIC CONDUCTANCE", "PHOSPHORUS TOTAL", "TEMPERATURE (WATER)"]:
+    rows = get(v)
+    print(v, "- below detection limit:", (rows["FLAG_MARQUEUR"] == "<").sum(), "of", len(rows))
+
+"""## Findings
+
+**1. Spring freshet.** Median turbidity rises from about 4 NTU in January to 63 NTU in May, about 16 times higher, while median conductance falls from a winter high of 156 µS/cm (February) to 101 µS/cm in June. Spring snowmelt sharply raises river flow, which erodes banks and carries sediment into the Fraser River, while the low-mineral meltwater dilutes dissolved ions, resulting in higher turbidity and lower conductance.
+
+**2. Phosphorus travels with sediment.** Median total phosphorus peaks in May at 0.24 mg/L and is strongly correlated with turbidity (Spearman correlation of 0.91 across 483 samples). This is likely because phosphorus binds to soil and sediment particles carried by the river, which suggests that turbidity, which is cheap to measure continuously, could serve as a useful indicator of phosphorus levels in water quality monitoring.
+
+**3. Rising summer temperatures and salmon health.** 73% of July and August samples (24 of 33) reached or exceeded 18 °C between 2013 and 2026, compared with 38% (21 of 56) between 2000 and 2012. Climate warming, reduced snowpack and lower summer river flows may contribute to higher water temperatures, increasing thermal stress on migrating sockeye salmon and potentially reducing their migration success.
+
+**Limitations.** Temperature was sampled 18-29 times a year from 2000 to 2016 (12 in 2007), but only 3-14 times a year from 2017 on, with just 1-2 summer samples a year after 2016 and none in summer 2020 (likely due to COVID-19). Finding 3 therefore suggests warming but does not prove a trend, since the result could partly depend on which days were sampled. Only 1 of the 1,978 values used was below the lab's detection limit, so detection limits do not affect these results.
+"""
